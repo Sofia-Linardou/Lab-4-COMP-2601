@@ -6,6 +6,7 @@ void setPortBit( GPIO_TypeDef *Port, uint32_t BitNumber);
 void clearPortBit( GPIO_TypeDef *Port, uint32_t BitNumber);
 extern void asm_delay(uint32_t dly);
 extern void asm_setPortBit(GPIO_TypeDef *Port, uint32_t BitNumber);
+extern void asm_clearPortBit(GPIO_TypeDef *Port, uint32_t BitNumber);
 
 //NOTE: If you're using WOKWI to complete this lab, make sure rename "sketch.ino" to "main.c"
 // Otherwise, the assembly code won't link when you compile
@@ -20,10 +21,10 @@ int main()
 	setup();
 	while(1)
 	{
-      setPortBit(GPIOB,3);
-			delay(100000);  // Wait
-			clearPortBit(GPIOB,3);
-			delay(100000);  // Wait
+		asm_setPortBit(GPIOB,3);
+		delay(100000);  // Wait
+		asm_clearPortBit(GPIOB,3);
+		delay(100000);  // Wait
 	}
 }
 
