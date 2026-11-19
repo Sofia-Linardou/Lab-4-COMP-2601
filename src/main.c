@@ -22,9 +22,9 @@ int main()
 	while(1)
 	{
 		asm_setPortBit(GPIOB,3);
-		delay(500000);  // Wait
+		delay(1000000);  // Wait
 		asm_clearPortBit(GPIOB,3);
-    asm_delay(500000);
+    	asm_delay(3000000);
 	}
 }
 
