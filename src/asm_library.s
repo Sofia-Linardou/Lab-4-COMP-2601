@@ -46,8 +46,7 @@ asm_clearPortBit:
 	movs R2, #1 // copies the value of 1 in hexadecimal to the R2 register
 	lsls R2,R2,R1 // shifts the bits in R2 by the count of R1 to the left and stores the result R2.
 	ldr R3,[R0,#ODR] // adds an offset of the ODR value in hexadecimal to R0 and saves that memory address in R3
-	mvn R1, R2 // invert R2 and save into R1
-	and R2, R1 // do AND operation
+	bics R2, R3
 
 	str R2,[R0,#ODR] // adds an offset based on the ODR value in hexadecimal, saves it in R0 and saves that address in R2. 
 	pop {R0-R3,PC} // restores the values of registers R0-R3 (resetting the count)
