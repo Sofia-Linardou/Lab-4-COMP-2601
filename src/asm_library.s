@@ -16,6 +16,17 @@
     .global asm_delay  // allow other project elements link to the symbol asm_delay
     .global asm_setPortBit  // allow other project elements link to the symbol asm_setPortBit
 	.global asm_clearPortBit
+	.global asm_setup
+
+asm_setup:
+	push {R0-R3,LR} // saves the registers R0 to R3 and saves their address in the LR
+	movs R0,[RCC]
+	movs R1, [IOPENR]
+
+	
+	movs R2, #3
+	lsls GPIOB, GPIOB, R2
+	str GPIOB, [R0, #1]
 
 asm_delay:
 	// delay routine in assembler

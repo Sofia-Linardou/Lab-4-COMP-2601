@@ -1,3 +1,6 @@
+// Sofia Linardou
+// Simulation link: https://wokwi.com/projects/481110295899670529
+
 #include <stdint.h>
 #include <stm32l031xx.h>
 void pinMode(GPIO_TypeDef *Port, uint32_t BitNumber, uint32_t Mode);
@@ -7,6 +10,7 @@ void clearPortBit( GPIO_TypeDef *Port, uint32_t BitNumber);
 extern void asm_delay(uint32_t dly);
 extern void asm_setPortBit(GPIO_TypeDef *Port, uint32_t BitNumber);
 extern void asm_clearPortBit(GPIO_TypeDef *Port, uint32_t BitNumber);
+extern void asm_setup();
 
 //NOTE: If you're using WOKWI to complete this lab, make sure rename "sketch.ino" to "main.c"
 // Otherwise, the assembly code won't link when you compile
@@ -16,9 +20,11 @@ void setup()
     RCC->IOPENR = 2;   // Turn on GPIOB
 	pinMode(GPIOB, 3, 1); // Make GPIOB_3 an output    
 }
+
 int main()
 {
-	setup();
+	// setup();
+	asm_setup();
 	while(1)
 	{
 		asm_setPortBit(GPIOB,3);
